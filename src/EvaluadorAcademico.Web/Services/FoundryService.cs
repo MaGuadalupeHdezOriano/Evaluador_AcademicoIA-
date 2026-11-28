@@ -1,6 +1,7 @@
 using Azure;
 using Azure.AI.OpenAI;
 using OpenAI.Chat;
+using EvaluadorAcademico.Web.Models;
 
 namespace EvaluadorAcademico.Web.Services;
 
@@ -13,6 +14,63 @@ public class FoundryService
         _configuration = configuration;
     }
 
+public ResultadoIA ConvertirRespuesta(
+    string respuesta)
+{
+    var resultado = new ResultadoIA();
+
+    var lineas = respuesta
+        .Replace("\r", "")
+        .Split('\n',
+            StringSplitOptions.RemoveEmptyEntries);
+
+    foreach (var linea in lineas)
+    {
+        var texto = linea.Trim();
+
+        if (texto.StartsWith("Matrícula"))
+        {
+            resultado.Matricula =
+                texto.Replace("Matrícula:", "")
+                     .Trim();
+        }
+
+        else if (texto.StartsWith("Asistencia"))
+        {
+            resultado.Asistencia =
+                decimal.Parse(
+                    texto.Replace("Asistencia:", "")
+                         .Trim());
+        }
+
+        else if (texto.StartsWith("Actividades"))
+        {
+            resultado.Actividades =
+                decimal.Parse(
+                    texto.Replace("Actividades:", "")
+                         .Trim());
+        }
+
+        else if (texto.StartsWith("Prácticas"))
+        {
+            resultado.Practicas =
+                decimal.Parse(
+                    texto.Replace("Prácticas:", "")
+                         .Trim());
+        }
+
+        else if (texto.StartsWith("Examen"))
+        {
+            resultado.Examen =
+                decimal.Parse(
+                    texto.Replace("Examen:", "")
+                         .Trim());
+        }
+    }
+
+    return resultado;
+}
+
     public async Task<string> InterpretarEvaluacionAsync(
         string texto)
     {
@@ -24,12 +82,6 @@ public class FoundryService
 
         var deploymentName =
             _configuration["AzureOpenAI:DeploymentName"];
-
-        Console.WriteLine("ENDPOINT:");
-        Console.WriteLine(endpoint);
-
-        Console.WriteLine("DEPLOYMENT:");
-        Console.WriteLine(deploymentName);
 
         AzureOpenAIClient azureClient =
             new(

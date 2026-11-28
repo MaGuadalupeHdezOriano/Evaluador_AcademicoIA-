@@ -1,0 +1,107 @@
+@page
+@model CapturaInteligenteModel
+
+<h1>Captura Inteligente</h1>
+
+@if (!string.IsNullOrEmpty(Model.Mensaje))
+{
+    <div class="alert alert-success">
+        @Model.Mensaje
+    </div>
+}
+
+<form method="post">
+
+    <div class="mb-3">
+
+        <label>Texto de evaluación</label>
+
+        <textarea asp-for="Texto"
+                  class="form-control"
+                  rows="8">
+        </textarea>
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+
+        Interpretar con IA
+
+    </button>
+
+</form>
+
+@if (Model.Resultado != null)
+{
+    <hr />
+
+    <h3>Resultado Interpretado</h3>
+
+    <p>
+        <strong>Matrícula:</strong>
+        @Model.Resultado.Matricula
+    </p>
+
+    <p>
+        <strong>Asistencia:</strong>
+        @Model.Resultado.Asistencia
+    </p>
+
+    <p>
+        <strong>Actividades:</strong>
+        @Model.Resultado.Actividades
+    </p>
+
+    <p>
+        <strong>Prácticas:</strong>
+        @Model.Resultado.Practicas
+    </p>
+
+    <p>
+        <strong>Examen:</strong>
+        @Model.Resultado.Examen
+    </p>
+}
+@if (Model.AlumnoEncontrado != null)
+{
+    <hr />
+
+    <h3>Alumno Encontrado</h3>
+
+    <p>
+        <strong>Nombre:</strong>
+        @Model.AlumnoEncontrado.Nombre
+    </p>
+
+    <p>
+        <strong>Grupo:</strong>
+        @Model.AlumnoEncontrado.Grupo
+    </p>
+
+    <p>
+        <strong>Cuatrimestre:</strong>
+        @Model.AlumnoEncontrado.Cuatrimestre
+    </p>
+
+    <p>
+        <strong>Asignatura:</strong>
+        @Model.AlumnoEncontrado.Asignatura
+    </p>
+}
+@if (Model.EvaluacionCalculada != null)
+{
+    <hr />
+
+    <h3>Calificación Calculada</h3>
+
+    <p>
+        <strong>Calificación 0-100:</strong>
+        @Model.EvaluacionCalculada.Calificacion100
+    </p>
+
+    <p>
+        <strong>Calificación 0-10:</strong>
+        @Model.EvaluacionCalculada.Calificacion10
+    </p>
+}

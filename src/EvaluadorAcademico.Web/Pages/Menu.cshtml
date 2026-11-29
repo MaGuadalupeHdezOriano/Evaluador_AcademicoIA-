@@ -1,38 +1,179 @@
 @page
 @model EvaluadorAcademico.Web.Pages.MenuModel
 
-<h1>Sistema de Evaluación Académica IA</h1>
+<div class="text-center mb-4">
 
-<hr />
+    <h1 class="display-4">
+        🎓 Evaluador Académico IA
+    </h1>
 
-<div class="d-grid gap-3">
+    <p class="lead">
+        Sistema de evaluación académica con Azure AI Foundry
+    </p>
 
-    <a class="btn btn-primary" href="/Capturar">
-        Capturar Calificación
-    </a>
+</div>
 
-    <a class="btn btn-success" href="/Consultar">
-        Consultar Alumno
-    </a>
+<div class="row g-4">
 
-    <a class="btn btn-warning" href="/Modificar">
-        Modificar Calificación
-    </a>
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-body text-center">
 
-    <a class="btn btn-info" href="/Alumnos">
-        Administrar Alumnos
-    </a>
-    
-    <a class="btn btn-secondary"
-   href="/Parametros">
+                <h3>📝</h3>
 
-    Configurar Evaluación
-    </a>
-    <a class="btn btn-info"
-   href="/Reportes">
+                <h5>Capturar Calificación</h5>
 
-    📊 Reportes
-    </a>
+                <p>
+                    Registro manual de evaluaciones.
+                </p>
 
+                <a href="/Capturar"
+                   class="btn btn-primary">
+
+                    Abrir
+
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-body text-center">
+
+                <h3>🔍</h3>
+
+                <h5>Consultar</h5>
+
+                <p>
+                    Consulta de información académica.
+                </p>
+
+                <a href="/Consultar"
+                   class="btn btn-success">
+
+                    Abrir
+
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-body text-center">
+
+                <h3>✏️</h3>
+
+                <h5>Modificar</h5>
+
+                <p>
+                    Actualización de evaluaciones.
+                </p>
+
+                <a href="/Modificar"
+                   class="btn btn-warning">
+
+                    Abrir
+
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-body text-center">
+
+                <h3>👨‍🎓</h3>
+
+                <h5>Alumnos</h5>
+
+                <p>
+                    Administración de estudiantes.
+                </p>
+
+                <a href="/Alumnos"
+                   class="btn btn-info">
+
+                    Abrir
+
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-body text-center">
+
+                <h3>⚙️</h3>
+
+                <h5>Parámetros</h5>
+
+                <p>
+                    Configuración de evaluación.
+                </p>
+
+                <a href="/Parametros"
+                   class="btn btn-secondary">
+
+                    Abrir
+
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-body text-center">
+
+                <h3>📊</h3>
+
+                <h5>Reportes</h5>
+
+                <p>
+                    Indicadores y estadísticas.
+                </p>
+
+                <a href="/Reportes"
+                   class="btn btn-info">
+
+                    Abrir
+
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12">
+        <div class="card border-danger shadow-lg">
+
+            <div class="card-body text-center">
+
+                <h2>🤖 Captura Inteligente con IA</h2>
+
+                <p>
+                    Interpretación automática de evaluaciones mediante Azure AI Foundry.
+                </p>
+
+                <a href="/CapturaInteligente"
+                   class="btn btn-dark btn-lg">
+
+                    Abrir Captura Inteligente
+
+                </a>
+
+            </div>
+
+        </div>
+    </div>
 
 </div>

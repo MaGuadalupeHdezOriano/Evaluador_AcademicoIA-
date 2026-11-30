@@ -3,10 +3,13 @@ using EvaluadorAcademico.Web.Models;
 
 namespace EvaluadorAcademico.Web.Services;
 
-public class ExcelService
-{
+    public class ExcelService
+    {
     private readonly string rutaExcel =
-        @"C:\Proyectos\Evaluador_Academico\data\Control_Calificaciones.xlsx";
+        Path.Combine(
+            AppDomain.CurrentDomain.BaseDirectory,
+            "Data",
+            "Control_Calificaciones.xlsx");
 
     public List<Alumno> ObtenerAlumnos()
     {
